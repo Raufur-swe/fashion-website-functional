@@ -17,6 +17,7 @@ const Home = () => {
       <div className='w bg-amber-100 p-2 rounded-xl ' >
         <Filter />
       </div>
+      
       <div className=' w-3/4 grid grid-cols-1 md:grid-cols-2 sm:grid-cols-2 gap-5' >
         {products.length === 0 ? (
           <div className='col-span-full flex flex-col items-center justify-center py-10' >
@@ -29,6 +30,9 @@ const Home = () => {
           ))
         )}
       </div>
+
+      
+
     </div>
   )
 }
