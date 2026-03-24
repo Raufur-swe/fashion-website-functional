@@ -1,6 +1,12 @@
 import React from "react"
+import { useDispatch } from "react-redux"
+import { addCart } from "../redux/features/cart/cartSlice";
 
 const ProductCard = ({ product }) => {
+ 
+ // addto cart
+ const dispatch = useDispatch();
+
   return (
     <div className="bg-white shadow-md rounded-2xl p-4 hover:shadow-xl transition duration-300">
       
@@ -26,7 +32,7 @@ const ProductCard = ({ product }) => {
 
       {/* Button */}
       <button
-        
+        onClick={()=>dispatch(addCart(product))}
         className="mt-4 w-full bg-black text-white py-2 rounded-xl hover:bg-gray-800 transition"
       >
         Add to Cart

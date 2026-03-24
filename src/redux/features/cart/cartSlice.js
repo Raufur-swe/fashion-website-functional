@@ -1,16 +1,16 @@
 import { createSlice } from "@reduxjs/toolkit"
-import { act } from "react";
+
 
 const initialState = {
-    cartItem: [],
-    totalPrice: 0,
-    totalQuantity: 0,
+    cartItem: [], // initially cart empty
+
 }
 
 export const cartSlice = createSlice({
     name: "cart",
     initialState,
     reducers: {
+        //adding
         addCart: (state, action) => {
             const exist = state.cartItem.find(item => item.id === action.payload.id);
             if (exist) {
@@ -23,25 +23,27 @@ export const cartSlice = createSlice({
             }
             
         },
-
+// removing
         removeCart: (state, action) => {
-            state.cartItem = state.cartItem.filter(item => item.id !== action.payload.id);
+            state.cartItem = state.cartItem.filter(item => item.id !== action.payload);
         },
 
+        // incressing
         incressQty: (state, action) => {
-            const exist = state.cartItem.find(item => item.id === action.payload.id);
+            const exist = state.cartItem.find(item => item.id === action.payload);
             if (exist) {
                 exist.quantity += 1;
             }
         },
+        // decressing
         decressqty: (state, action) => {
-            const exist = state.cartItem.find(item => item.id === action.payload.id);
+            const exist = state.cartItem.find(item => item.id === action.payload);
             if (exist) {
                 if (exist.quantity > 1) {
                     exist.quantity -= 1
                 } else {
                     // If quantity is 1, remove the item from the cart
-                    state.cartItem = state.cartItem.fillter(item => item.id !== action.payload.id
+                    state.cartItem = state.cartItem.filter(item => item.id !== action.payload
                     )
                 }
             }

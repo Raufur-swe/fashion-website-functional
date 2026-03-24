@@ -5,6 +5,7 @@ import { setProducts } from '../redux/features/products/productSlice'
 import { productsArray } from '../assets/products'
 import Filter from '../components/Filter'
 import { SelectfilterProducts } from '../redux/Selectors/filterSelector'
+import CartSidebar from '../components/CartSidebar'
 
 const Home = () => {
   const products = useSelector(SelectfilterProducts)
@@ -14,7 +15,7 @@ const Home = () => {
   }, [])
   return (
     <div className='bg-[#FFFDD0] min-h-screen p-6 flex gap-5 ' >
-      <div className='w bg-amber-100 p-2 rounded-xl ' >
+      <div className=' w-1/4  p-2 rounded-xl ' >
         <Filter />
       </div>
       
@@ -31,8 +32,9 @@ const Home = () => {
         )}
       </div>
 
-      
-
+      <div className=' w-1/4 ' >
+        <CartSidebar/>
+      </div>
     </div>
   )
 }
